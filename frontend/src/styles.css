@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: -0.005em;
+  }
+}
+
+@layer components {
+  .hv-panel {
+    @apply bg-hv-panel border border-hv-border rounded-lg shadow-hv-panel;
+  }
+  .hv-btn {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-hv-border
+           bg-hv-panel-2 text-hv-text text-sm hover:border-hv-accent-2
+           hover:text-white transition-colors disabled:opacity-50;
+  }
+  .hv-btn-primary {
+    @apply bg-hv-accent border-hv-accent hover:bg-hv-accent-2 hover:border-hv-accent-2 text-white;
+  }
+  .hv-input {
+    @apply w-full bg-hv-bg border border-hv-border rounded-md px-3 py-2 text-sm
+           text-hv-text placeholder:text-hv-muted focus:border-hv-accent-2 focus:outline-none;
+  }
+  .hv-label {
+    @apply block text-xs uppercase tracking-wider text-hv-muted mb-1;
+  }
+  .hv-tag {
+    @apply inline-block px-2 py-0.5 rounded bg-hv-panel-2 border border-hv-border
+           text-xs text-hv-rose mr-1 mb-1;
+  }
+  .hv-tag-gold {
+    @apply bg-hv-panel-2 border-hv-border text-hv-gold;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2e39;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3e49;
+}
